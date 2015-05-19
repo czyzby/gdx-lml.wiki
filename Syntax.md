@@ -6,7 +6,7 @@ Actions can be defined by registering an ActionContainer (a class which methods 
 
 Attribute parsing order is UNDETERMINED and colliding attributes (for example - _scale_ and _scaleX/scaleY_) should not be used; in such situations, avoid using general settings (continuing the example, use _scaleX=1.2 scaleY=1.3_ instead of _scale=1.2 scaleY=1.3_). Attribute names are case-insensitive.
 
-## Common tag attributes:
+### Common tag attributes
 * **id (String)** - maps the actor by the selected ID, allowing it to be retrieved by the passed string. This allows to reference a specific actor from the template, without having to create it manually.
 * **style, class (String)** - specifies the look of the actor. Default style is used if attribute is missing. Note that if an action is passed, it will NOT receive the actor as attribute, as most widgets consume the style in the constructor (so they are not even created when the attribute is being parsed).
 * **onClick, click (action)** - adds a ClickListener to the actor that will invoke the selected action (passing actor as argument) when the actor is clicked.
@@ -23,24 +23,24 @@ Attribute parsing order is UNDETERMINED and colliding attributes (for example - 
 * **debug (boolean)** - see Actor#setDebug.
 
 # Tags
-These are the widgets that are expected and properly parsed by the LML parser. Note that the tag can have any attributes that are registered for its parent. "Parental" tag is opened and closed in separate entities (for example: <tag>...</tag>), opposed to "child" tag, closed upon opening (<tag/>). Parental tags decide how plain text is parsed between them and how other tags between their opening and closing entity are added.
+These are the widgets that are expected and properly parsed by the LML parser. Note that the tag can have any attributes that are registered for its parent. "Parental" tag is opened and closed in separate entities (for example: `<tag>...</tag>`), opposed to "child" tag, closed upon opening (`<tag/>`). Parental tags decide how plain text is parsed between them and how other tags between their opening and closing entity are added.
 
-## Empty
-**Father:** common.
-**Aliases:** empty, blank, null, placeholder.
-**Actor:** Actor (as child)/Group (as parent).
-**Child:** creates an empty Actor that can be used as placeholder in tables etc.
-**Parental:** creates a new Group actor that adds the children to itself. Plain texts are added as Labels. This widget should generally not be used as parent, as there are widgets much easier to customize.
+### Empty
+* **Father:** common.
+* **Aliases:** empty, blank, null, placeholder.
+* **Actor:** Actor (as child)/Group (as parent).
+* **Child:** creates an empty Actor that can be used as placeholder in tables etc.
+* **Parental:** creates a new Group actor that adds the children to itself. Plain texts are added as Labels. This widget should generally not be used as parent, as there are widgets much easier to customize.
 
-## Image
-**Father:** common.
-**Aliases:** image, icon, img.
-**Actor:** Image.
-**Child:** creates a new image with the specified Drawable.
-**Parental:** image cannot be a parent. Strict parser throws errors for widgets or plain text between image tags.
-**Attributes:**
-* **style, class, src (String)**: instead of looking for a style, this attribute will look for a Drawable (TextureRegion) with the selected ID.
-* **imageAlign, imgAlign (String; parsed to Alignment enum - has to match exact name)**: see Image#setAlign.
-* **scaling (String; parsed to Scaling enum)**: see Image#setScaling.
+### Image
+* **Father:** common.
+* **Aliases:** image, icon, img.
+* **Actor:** Image.
+* **Child:** creates a new image with the specified Drawable.
+* **Parental:** image cannot be a parent. Strict parser throws errors for widgets or plain text between image tags.
+* **Attributes:**
+  * **style, class, src (String)**: instead of looking for a style, this attribute will look for a Drawable (TextureRegion) with the selected ID.
+  * **imageAlign, imgAlign (String; parsed to Alignment enum - has to match exact name)**: see Image#setAlign.
+  * **scaling (String; parsed to Scaling enum)**: see Image#setScaling.
 
 To be continued.
