@@ -4,7 +4,7 @@ Note that all attributes can be parser arguments (_${argumentId}_), preferences 
 
 Actions can be defined by registering an ActionContainer (a class which methods - and optionally fields - will be found by name using reflection) or an ActorConsumer (an alternative that does not rely on reflection, but a separate class has to be created for each action - might be useful for actions used very often). See Lml class docs for more info.
 
-Attribute parsing order is UNDETERMINED and colliding attributes (for example - _scale_ and _scaleX/scaleY_) should not be used; in such situations, avoid using general settings (continuing the example, use _scaleX=1.2 scaleY=1.3_ instead of _scale=1.2 scaleY=1.3_). Attribute names are case-insensitive.
+Attribute parsing order is UNDETERMINED and colliding attributes (for example - _scale_ and _scaleX/scaleY_) should not be used; in such situations, avoid using general settings (continuing the example, use _scaleX=1.2 scaleY=1.3_ instead of _scale=1.2 scaleY=1.3_). Attribute and tag names are _case-insensitive_.
 
 ### Common tag attributes
 * **id (String)** - maps the actor by the selected ID, allowing it to be retrieved by the passed string. This allows to reference a specific actor from the template, without having to create it manually.
@@ -21,6 +21,9 @@ Attribute parsing order is UNDETERMINED and colliding attributes (for example - 
 * **tooltipId (String)** - allows to customize the tooltip by mapping it by ID.
 * **tooltipStyle (String)** - customizes the look of the tooltip. Style has to be present in the Skin.
 * **debug (boolean)** - see Actor#setDebug.
+
+Layout - common plus:
+* **fillParent (boolean)**: see Layout#fillParent.
 
 # Tags
 These are the widgets that are expected and properly parsed by the LML parser. Note that the tag can have any attributes that are registered for its parent. "Parental" tag is opened and closed in separate entities (for example: `<tag>...</tag>`), opposed to "child" tag, closed upon opening (`<tag/>`). Parental tags decide how plain text is parsed between them and how other tags between their opening and closing entity are added.
@@ -42,5 +45,61 @@ These are the widgets that are expected and properly parsed by the LML parser. N
   * **style, class, src (String)**: instead of looking for a style, this attribute will look for a Drawable (TextureRegion) with the selected ID.
   * **imageAlign, imgAlign (String; parsed to Alignment enum - has to match exact name)**: see Image#setAlign.
   * **scaling (String; parsed to Scaling enum)**: see Image#setScaling.
+
+### Progress bar
+* **Father:** layout.
+* **Aliases:** progressBar, progress, loadingBar, loading.
+* **Actor:** ProgressBar.
+* **Child:** creates a new ProgressBar. If values are not specified, default range will be 0-1.
+* **Parental:** progress bar cannot be a parent. Strict parser throws errors for widgets or plain text between its tags.
+* **Attributes:**
+  * **value (float)**: initial progress bar value. Defaults to min value.
+  * **stepSize (float)**: bar's step size. If not given, bar will have a total of 100 steps. If the value ends with a '%', step size will be (max - min) * valueBeforePercent. Note that min, max, step size and vertical are required upon widget initiation and if actions are referenced in these attributes, they will not receive the progress bar as argument.
+  * **vertical (boolean)**: true if you want the bar to be vertical.
+  * **min, max (float)**: these arguments determine the range of progress bar. Min cannot be greater than max.
+  * **animateDuration (float)**: see ProgressBar#setAnimateDuration.
+  * **onComplete (action)**: adds a listener that fires the selected action when the bar value reaches its max value.
+
+### Slider
+* **Father:** progress bar.
+* **Aliases:** slider.
+* **Actor:** Slider.
+* **Child:** creates a new Slider. If values are not specified, default range will be 0-1.
+* **Parental:** slider cannot be a parent. Strict parser throws errors for widgets or plain text between its tags.
+
+### Stack
+* **Father:** layout.
+* **Aliases:** stack.
+* **Actor:** Stack.
+* **Child:** creates a new empty Stack. Not advised, there are better placeholders.
+* **Parental:** adds the children to the created Stack. Plain text is added as labels. Widgets are rendered on top of each other.
+
+### Vertical group
+* **Father:** layout.
+* **Aliases:** vertical, verticalGroup.
+* **Actor:** VerticalGroup.
+* **Child:** creates a new empty VerticalGroup. Not advised, there are better placeholders.
+* **Parental:** adds the children to the created VerticalGroup (simplified, vertical Table). Plain text is added as labels.
+* **Attributes:**
+  * **groupAlign (String; parsed to Alignment enum - has to match exact name)**: see VerticalGroup#align.
+  * **groupPad (float)**: see VerticalGroup#pad. Note that attribute name is so verbose to avoid collisions with Table child attribute (arguably more common) - pad.
+  * **groupPadLeft, groupPadRight, groupPadTop, groupPadBottom (float)**: see VerticalGroup padding methods.
+  * **groupFill (boolean)**: see VerticalGroup#fill.
+  * **groupSpace, groupSpacing (float)**: see VerticalGroup#space.
+  * **reverse (boolean)**: see VerticalGroup#reverse.
+
+### Horizonal group
+* **Father:** layout.
+* **Aliases:** horizontal, horizontalGroup.
+* **Actor:** HorizonalGroup.
+* **Child:** creates a new empty HorizonalGroup. Not advised, there are better placeholders.
+* **Parental:** adds the children to the created HorizonalGroup (simplified, horizontal Table). Plain text is added as labels.
+* **Attributes:**
+  * **groupAlign (String; parsed to Alignment enum - has to match exact name)**: see HorizonalGroup#align.
+  * **groupPad (float)**: see HorizonalGroup#pad.
+  * **groupPadLeft, groupPadRight, groupPadTop, groupPadBottom (float)**: see HorizonalGroup padding methods.
+  * **groupFill (boolean)**: see HorizonalGroup#fill.
+  * **groupSpace, groupSpacing (float)**: see HorizonalGroup#space.
+  * **reverse (boolean)**: see HorizonalGroup#reverse.
 
 To be continued.
