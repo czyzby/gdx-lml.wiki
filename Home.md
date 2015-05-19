@@ -1,1 +1,1 @@
-Welcome to the gdx-lml wiki!
+[See LML syntax.](https://github.com/czyzby/gdx-lml/wiki/Syntax)
