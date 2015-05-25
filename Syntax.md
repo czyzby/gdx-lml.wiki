@@ -26,7 +26,7 @@ Layout - common plus:
 * **fillParent (boolean)**: see Layout#fillParent.
 
 # Tags
-These are the widgets that are expected and properly parsed by the LML parser. Note that the tag can have any attributes that are registered for its parent. "Parental" tag is opened and closed in separate entities (for example: `<tag>...</tag>`), opposed to "child" tag, closed upon opening (`<tag/>`). Parental tags decide how plain text is parsed between them and how other tags between their opening and closing entity are added.
+These are the widgets that are expected and properly parsed by the LML parser. Note that the tag can have any attributes that are registered for its parents (for example, Layout is the father of List, so "fillParent" tag is available for `<list>`). "Parental" tag is opened and closed in separate entities (for example: `<tag>...</tag>`), opposed to "child" tag, closed upon opening (`<tag/>`). Parental tags decide how plain text is parsed between them and how other tags between their opening and closing entity are added.
 
 ### Empty
 * **Father:** common.
@@ -101,5 +101,28 @@ These are the widgets that are expected and properly parsed by the LML parser. N
   * **groupFill (boolean)**: see HorizonalGroup#fill.
   * **groupSpace, groupSpacing (float)**: see HorizonalGroup#space.
   * **reverse (boolean)**: see HorizonalGroup#reverse.
+
+### Label.
+* **Father:** common.
+* **Aliases:** label, text, li.
+* **Actor:** Label.
+* **Child:** creates a new Label. Content should be chosen with "text" attribute. Note that plain text without any tags is often parsed as a label in most groups, including Table.
+* **Parental:** creates a new Label, with will have the text appended between tags set as its content. Labels cannot widget children.
+* **Attributes:**
+  * **text, value (String)**: becomes the content of the label. Bundle keys (proceeded with @) are advised. Attribute is optional, especially if the label is parental - label text can be passed between tags (`<label>@someBundleKey</label>` is equivalent to `<label text="@someBundleKey"/>`).
+  * **textAlign (String parsed to Alignment enum)**: see Label#setAlignment.
+  * **wrap (boolean)**: see Label#setWrap.
+  * **ellipsis (boolean)**: see Label#setEllipsis.
+  * **multiline (any)**: if this attribute is present, parental Labels do not ignore new lines. Normally, text in multiple lines would be appended to a parental label as one line - this attribute prevents it. Note that this attribute does not have to be present if the bundle line contains a new line character, for example; this affects only how the plain text in multiple lines between label tags is handled. Multiline meta-data is kept using Actor#setUserObject.
+
+### List.
+* **Father:** layout.
+* **Aliases:** list, ul.
+* **Actor:** List.
+* **Child:** creates a new List<String> (Scene2D UI widget).
+* **Parental:** creates a new List<String> which adds plain text and Label widgets as list items. Other widgets are not permitted.
+* **Attributes:**
+  * **selected (int)**: index of selected item, set after list parsing. Selection meta-data is kept using Actor#setUserObject.
+
 
 To be continued.
