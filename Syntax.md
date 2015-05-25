@@ -21,6 +21,7 @@ Attribute parsing order is UNDETERMINED and colliding attributes (for example - 
 * **tooltipId (String)** - allows to customize the tooltip by mapping it by ID.
 * **tooltipStyle (String)** - customizes the look of the tooltip. Style has to be present in the Skin.
 * **debug (boolean)** - see Actor#setDebug.
+* **userObject (Object/action)** - see Actor#setUserObject. If an action (&) is passed, it will be immediately invoked (consuming the actor) and its result will be set as the user object.
 
 Layout - common plus:
 * **fillParent (boolean)**: see Layout#fillParent.
@@ -29,16 +30,16 @@ Layout - common plus:
 These are the widgets that are expected and properly parsed by the LML parser. Note that the tag can have any attributes that are registered for its parents (for example, Layout is the father of List, so "fillParent" tag is available for `<list>`). "Parental" tag is opened and closed in separate entities (for example: `<tag>...</tag>`), opposed to "child" tag, closed upon opening (`<tag/>`). Parental tags decide how plain text is parsed between them and how other tags between their opening and closing entity are added.
 
 ### Empty
+* **Actor:** Actor (as child)/Group (as parent).
 * **Father:** common.
 * **Aliases:** empty, blank, null, placeholder.
-* **Actor:** Actor (as child)/Group (as parent).
 * **Child:** creates an empty Actor that can be used as placeholder in tables etc.
 * **Parental:** creates a new Group actor that adds the children to itself. Plain texts are added as Labels. This widget should generally not be used as parent, as there are widgets much easier to customize.
 
 ### Image
+* **Actor:** Image.
 * **Father:** common.
 * **Aliases:** image, icon, img.
-* **Actor:** Image.
 * **Child:** creates a new image with the specified Drawable.
 * **Parental:** image cannot be a parent. Strict parser throws errors for widgets or plain text between image tags.
 * **Attributes:**
@@ -47,13 +48,14 @@ These are the widgets that are expected and properly parsed by the LML parser. N
   * **scaling (String; parsed to Scaling enum)**: see Image#setScaling.
 
 ### Progress bar
+* **Actor:** ProgressBar.
 * **Father:** layout.
 * **Aliases:** progressBar, progress, loadingBar, loading.
-* **Actor:** ProgressBar.
 * **Child:** creates a new ProgressBar. If values are not specified, default range will be 0-1.
 * **Parental:** progress bar cannot be a parent. Strict parser throws errors for widgets or plain text between its tags.
 * **Attributes:**
   * **value (float)**: initial progress bar value. Defaults to min value.
+  * **disabled (boolean)**: see ProgressBar#setDisabled.
   * **stepSize (float)**: bar's step size. If not given, bar will have a total of 100 steps. If the value ends with a '%', step size will be (max - min) * valueBeforePercent. Note that min, max, step size and vertical are required upon widget initiation and if actions are referenced in these attributes, they will not receive the progress bar as argument.
   * **vertical (boolean)**: true if you want the bar to be vertical.
   * **min, max (float)**: these arguments determine the range of progress bar. Min cannot be greater than max.
@@ -61,23 +63,23 @@ These are the widgets that are expected and properly parsed by the LML parser. N
   * **onComplete (action)**: adds a listener that fires the selected action when the bar value reaches its max value.
 
 ### Slider
+* **Actor:** Slider.
 * **Father:** progress bar.
 * **Aliases:** slider.
-* **Actor:** Slider.
 * **Child:** creates a new Slider. If values are not specified, default range will be 0-1.
 * **Parental:** slider cannot be a parent. Strict parser throws errors for widgets or plain text between its tags.
 
 ### Stack
+* **Actor:** Stack.
 * **Father:** layout.
 * **Aliases:** stack.
-* **Actor:** Stack.
 * **Child:** creates a new empty Stack. Not advised, there are better placeholders.
 * **Parental:** adds the children to the created Stack. Plain text is added as labels. Widgets are rendered on top of each other.
 
 ### Vertical group
+* **Actor:** VerticalGroup.
 * **Father:** layout.
 * **Aliases:** vertical, verticalGroup.
-* **Actor:** VerticalGroup.
 * **Child:** creates a new empty VerticalGroup. Not advised, there are better placeholders.
 * **Parental:** adds the children to the created VerticalGroup (simplified, vertical Table). Plain text is added as labels.
 * **Attributes:**
@@ -89,9 +91,9 @@ These are the widgets that are expected and properly parsed by the LML parser. N
   * **reverse (boolean)**: see VerticalGroup#reverse.
 
 ### Horizonal group
+* **Actor:** HorizonalGroup.
 * **Father:** layout.
 * **Aliases:** horizontal, horizontalGroup.
-* **Actor:** HorizonalGroup.
 * **Child:** creates a new empty HorizonalGroup. Not advised, there are better placeholders.
 * **Parental:** adds the children to the created HorizonalGroup (simplified, horizontal Table). Plain text is added as labels.
 * **Attributes:**
@@ -102,10 +104,10 @@ These are the widgets that are expected and properly parsed by the LML parser. N
   * **groupSpace, groupSpacing (float)**: see HorizonalGroup#space.
   * **reverse (boolean)**: see HorizonalGroup#reverse.
 
-### Label.
+### Label
+* **Actor:** Label.
 * **Father:** common.
 * **Aliases:** label, text, li.
-* **Actor:** Label.
 * **Child:** creates a new Label. Content should be chosen with "text" attribute. Note that plain text without any tags is often parsed as a label in most groups, including Table.
 * **Parental:** creates a new Label, with will have the text appended between tags set as its content. Labels cannot widget children.
 * **Attributes:**
@@ -115,14 +117,51 @@ These are the widgets that are expected and properly parsed by the LML parser. N
   * **ellipsis (boolean)**: see Label#setEllipsis.
   * **multiline (any)**: if this attribute is present, parental Labels do not ignore new lines. Normally, text in multiple lines would be appended to a parental label as one line - this attribute prevents it. Note that this attribute does not have to be present if the bundle line contains a new line character, for example; this affects only how the plain text in multiple lines between label tags is handled. Multiline meta-data is kept using Actor#setUserObject.
 
-### List.
+### List
+* **Actor:** List.
 * **Father:** layout.
 * **Aliases:** list, ul.
-* **Actor:** List.
 * **Child:** creates a new List<String> (Scene2D UI widget).
 * **Parental:** creates a new List<String> which adds plain text and Label widgets as list items. Other widgets are not permitted.
 * **Attributes:**
   * **selected (int)**: index of selected item, set after list parsing. Selection meta-data is kept using Actor#setUserObject.
 
+### Split pane
+* **Actor:** SplitPane.
+* **Father:** layout.
+* **Aliases:** splitPane, splitable, split.
+* **Child:** creates a new empty SplitPane.
+* **Parental:** creates a SplitPane that will add any two widgets between its tags as children. If more widgets are defined (and parser is strict), exception will be thrown. Parses plain text to Labels and adds them as children.
+* **Attributes:**
+  * **vertical (boolean)**: if true, pane will be vertical. Note that this needs to be parsed before the widget is created, so if an action (&) is used, it will not receive the widget as parameter.
+  * **splitAmount (float)**: see SplitPane#setSplitAmount.
+  * **minSplitAmount (float)**: see SplitPane#setMinSplitAmount.
+  * **maxSplitAmount (float)**: see SplitPane#setMaxSplitAmount.
+
+### Text field
+* **Actor:** TextField.
+* **Father:** layout.
+* **Aliases:** textField, input, textInput.
+* **Child:** creates a new empty TextField.
+* **Parental:** creates a TextField that will append plain text to its content. New lines are ignored. Cannot have widget children.
+* **Attributes:**
+  * **text, value (String)**: initial content of the TextField. Preferred way to set initial text if selection methods are used.
+  * **cursorPosition, cursor (int)**: see TextField#setCursorPosition.
+  * **passwordMode, password (boolean)**: see TextField#setPasswordMode.
+  * **passChar, passwordCharacter (char)**: see TextField#setPasswordCharacter.
+  * **onlyFontChars, fontOnlyChars (boolean)**: see TextField#setOnlyFontChars.
+  * **focusTraversal (boolean)**: see TextField#setFocusTraversal.
+  * **textAlign (String parsed to Alignment enum)**: see TextField#setAlignment.
+  * **blinkTime (float)**: see TextField#setBlinkTime.
+  * **message (String)**: see TextField#setMessageText.
+  * **selectAll (boolean)**: if true, invokes TextField#selectAll.
+  * **selectionStart, selectionEnd (int)**: see TextField#setSelection. If only selectionStart is passed, will select (start)-(length-1); if only selectionEnd is passed, will select (0)-(end).
+
+### Text area
+* **Actor:** TextArea.
+* **Father:** text field.
+* **Aliases:** textArea, inputArea, area.
+* **Child:** creates a new empty TextArea.
+* **Parental:** creates a TextArea that will append plain text to its content. Cannot have widget children. Contrary to text field, honors new lines.
 
 To be continued.
