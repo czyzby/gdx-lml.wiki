@@ -23,7 +23,7 @@ Attribute parsing order is UNDETERMINED and colliding attributes (for example - 
 * **debug (boolean)** - see Actor#setDebug.
 * **userObject (Object/action)** - see Actor#setUserObject. If an action (&) is passed, it will be immediately invoked (consuming the actor) and its result will be set as the user object.
 
-Layout - common plus:
+Layout - extends common tags with:
 * **fillParent (boolean)**: see Layout#fillParent.
 
 # Tags
