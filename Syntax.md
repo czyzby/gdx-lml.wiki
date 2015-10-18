@@ -1,10 +1,6 @@
 ## [See LibGDX forum thread for basics.](http://www.badlogicgames.com/forum/viewtopic.php?f=17&t=18843)
 
-Note that all attributes can be parser arguments (_${argumentId}_), preferences (_#preferenceName.preference_ / _#preferenceNameFromDefaultPreferences_), i18n bundle lines (_@bundleName.line_ / _@lineFromDefaultBundle_ / _@line|formatArgument1|argument2_) or methods (_&actionContainerId.methodName_ / _&methodName_ / _&fieldName_ / _&actorConsumerId_). When an attribute expects an action, method ID has to be passed and & operator can be omitted.
-
-Actions can be defined by registering an ActionContainer (a class which methods - and optionally fields - will be found by name using reflection) or an ActorConsumer (an alternative that does not rely on reflection, but a separate class has to be created for each action - might be useful for actions used very often). See Lml class docs for more info.
-
-Attribute parsing order is UNDETERMINED and colliding attributes (for example - _scale_ and _scaleX/scaleY_) should not be used; in such situations, avoid using general settings (continuing the example, use _scaleX=1.2 scaleY=1.3_ instead of _scale=1.2 scaleY=1.3_). Attribute and tag names are _case-insensitive_.
+NOTE: this is an old work in progress. Since the page was written, syntax changed and a few things might not be up to date. The best way to check available LML tags, macros and attributes is accessing DefaultLmlSyntax class.
 
 ### Common tag attributes
 * **id (String)** - maps the actor by the selected ID, allowing it to be retrieved by the passed string. This allows to reference a specific actor from the template, without having to create it manually.
