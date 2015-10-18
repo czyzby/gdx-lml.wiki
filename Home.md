@@ -1,1 +1,1 @@
-[See LML syntax.](https://github.com/czyzby/gdx-lml/wiki/Syntax)
+[See LML tutorial.](https://github.com/czyzby/gdx-lml/wiki/Tutorial)
