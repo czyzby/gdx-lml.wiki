@@ -518,4 +518,4 @@ This is an example of more complex macro that might be used to quickly construct
 
 To sum up: creation of Scene2D actors in Java is time-consuming. While your code is not strongly typed in LML, it's a lot easier to imagine a table of actors in XML-structured file as opposed to looking through 100 Java code lines. Even considering you'll probably make some typos here and there that you'll have to spot in runtime, it will most likely take you less time to build views due to how easy it is to write LML templates. And it eventually leads to cleaner Java code, as you don't have to manage styles, i18n, preferences and widget creation on your own. This is what LML is supposed to be: it takes the "view" part out of your code and lets you focus on "model" and "service".
 
-If you have any problems (weird exceptions, unclear syntax, anything), try [official LibGDX forum](http://www.badlogicgames.com/forum/viewtopic.php?f=17&t=18843);
+If you have any problems (weird exceptions, unclear syntax, anything), try [official LibGDX forum](http://www.badlogicgames.com/forum/viewtopic.php?f=17&t=18843).
