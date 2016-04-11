@@ -1,1 +1,1 @@
-Welcome to the gdx-lml wiki!
+See table of contents.
