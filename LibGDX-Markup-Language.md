@@ -132,6 +132,7 @@ You can easily register I18NBundle with:
 Lml.parser().i18nBundle(I18NBundle.createBundle(Gdx.files.internal("bundle")))
     // TODO Other parser settings.
     .build();
+```
 
 Multiple bundles are supported. To access a particular i18n bundle that you registered, proceed bundle line key with its name and a dot. For example:
 ```
@@ -157,6 +158,7 @@ Similarly to `I18NBundle`, `Preferences` objects can be also passed to LML templ
 #vSync
 #sound.volume
 ```
+
 The first line will look for "vSync" preference in default Preferences object. The second will look for "volume" in Preferences mapped to "sound" key.
 
 Registration:
