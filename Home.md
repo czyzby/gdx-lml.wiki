@@ -1,1 +1,0 @@
-[See LML tutorial.](https://github.com/czyzby/gdx-lml/wiki/Tutorial)
