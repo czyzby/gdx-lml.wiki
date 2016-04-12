@@ -147,3 +147,15 @@ So, for example:
 ```
 
 Registering "global" `ActionContainers` and `ActorConsumers` allows you to share logic across multiple views. And remember that it's just plain old Java - nothing is stopping you from having some fields and additional helper methods in your action-related classes.
+
+### Javadocs do *not* bite!
+
+I know that tutorials and code snippets are usually a more pleasant way of learning the API, but LML is a pretty well-documented project at this point. Don't be afraid to dive into Javadocs of this project. Lectures to consider:
+
+- `LmlParserBuilder` - this the class of which instance you get on `Lml.parser()` call. It allows you to customize your `LmlParser` that you'll use to parse LML templates. This class was designed to contain the most essential settings that a typical user might want to modify at some point. Going through this class alone will let you learn how to register i18n bundles, preferences, actions, LML arguments, skins or even new tags and attributes.
+- `LmlParser`, `LmlSyntax`, `LmlData` - these interfaces are the core of LML. `LmlParser` manages the actual template parsing and contains many helpful methods which will allow you to create your views. `LmlSyntax` contains all currently registered tags, attributes and macros. Extending one of its implementations (`DefaultLmlSyntax`, `VisLmlSyntax`) will allow you to, well, change the syntax itself: you can even use `(tagsInParentesis)` if you don't like `<theXmlWay>`. `LmlData` is a data container, which allows you to access and register your methods, skins, bundles, preferences etc.
+- tag classes - usually ending with `-LmlTag`, these classes usually explain which `Actor` class they actually handle and how they treat their children (or plain text between their tags).
+- attribute classes - usually ending with `-LmlAttribute`, these classes have a direct reference to the used part of the `Scene2D` or `VisUI` API in their docs. They are the link between your tag settings and actual Java methods.
+- macro classes - usually ending with `-LmlMacroTag`, these classes are arguably one of the best documented parts of LML. Javadocs usually explain their purpose and include usage examples written with default LML syntax.
+
+When using DTD (with generated comments), you can easily find out the name of the class handling a particular tag/attribute: a comment with class name will proceed its definition. Most IDEs handle `CTRL click` equivalent, which will take you directly from your `.lml` file to the correct line in `.dtd` definition, so you can navigate through DTD files without significant problems.
