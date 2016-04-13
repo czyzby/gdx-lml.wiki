@@ -114,7 +114,7 @@ You can create your `LmlParser` using static `VisLml` utility:
 
 And that's it! Well, you have no views yet, but that's pretty much the most basic setup that would allow you to run your application. Obviously, without any views the application currently displays a black screen, but at least it *works*. That's something, right?
 
-When using plain `gdx-lml`, `Lml` is a similar static utility class to `VisLml` which will allow you to create your `LmlParser`. You should know that **VisUI** features its own skin, while plain **Scene2D** doesn't - so you have to register one on your own. `LmlParser` creating with plain `gdx-lml` would look like this: `Lml.parser(new Skin(Gdx.files.internal("skin.json"))).build();`. Anyway, back to the point.
+When using plain `gdx-lml`, `Lml` is a similar static utility class to `VisLml` which will allow you to create your `LmlParser`. You should know that **VisUI** features its own skin, while plain **Scene2D** doesn't - so you have to register one on your own. `LmlParser` building with plain `gdx-lml` would look like this: `Lml.parser(new Skin(Gdx.files.internal("skin.json"))).build();`. Anyway, back to the point.
 
 ### Your first view
 
