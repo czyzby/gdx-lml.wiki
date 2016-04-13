@@ -114,6 +114,8 @@ You can create your `LmlParser` using static `VisLml` utility:
 
 And that's it! Well, you have no views yet, but that's pretty much the most basic setup that would allow you to run your application. Obviously, without any views the application currently displays a black screen, but at least it *works*. That's something, right?
 
+When using plain `gdx-lml`, `Lml` is a similar static utility class to `VisLml` which will allow you to create your `LmlParser`. You should know that **VisUI** features its own skin, while plain **Scene2D** doesn't - so you have to register one on your own. `LmlParser` creating with plain `gdx-lml` would look like this: `Lml.parser(new Skin(Gdx.files.internal("skin.json"))).build();`. Anyway, back to the point.
+
 ### Your first view
 
 Create `views` package. LML uses some reflection you make your life easier, so if you plan on targeting GWT platform (as we do in this example), open your `gwt.xml` definition file. In our case, this is the `Core.gwt.xml` file in `core` project. Include `views` package in GWT reflection:
@@ -403,7 +405,9 @@ Much more readable, don't you think?
 
 `FirstView` features `@LmlAction`-annotated method that can be attached as listener or simply invoked in `first.lml` template. This method, however, will not be available in `another.lml`. There are times when you want to share some global actions across all views - examples of such actions could be sound set up, view changing or locale reload. While you could create your abstract class (extending `AbstractLmlView`) packed with these methods and make all your views extend it, there is a simpler solution: using an `ActionContainer`.
 
-Create `actions` package inside `views` package. Create `Global` class inside `actions` package:
+Now we're going to create our class that implements the `ActionContainer` interface. It can be located anywhere, but since we use reflection to access its methods, it has to be included in GWT reflection. Since our `views` package is already included, let's just create `actions` package inside `views`.
+
+Now create `Global` class inside `actions` package:
 ```
         public class Global implements ActionContainer {
         }
@@ -466,6 +470,9 @@ Now, let's go back to `another.lml` and fill its window:
         <window title="@changeLanguage" defaultpad="5">
           <table colspan="2" row="true">
             <:for element="en;pl">
+              <!-- {element} will be replaced with values from the "en;pl"
+                   array on each iteration. Basically, it creates two buttons:
+                   "en" and "pl", which allow to change locales. -->
               <textButton onchange="setLocale" id="{element}" pad="10">
                 {element}
               </textButton>
