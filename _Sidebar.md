@@ -7,6 +7,7 @@
     * [[Arguments]]
     * [[Actions]]
     * [[Arrays]]
+    * [[Parsing]]
     * [[Actor injection]]
     * [[Macros]]
   * [[Your first LML application]]
