@@ -2,7 +2,7 @@
 
 `Array<Actor>` returned by `LmlParser#parseTemplate(FileHandle)` is OK, if all you just want to quickly create some actors. `LmlParser#fillStage(FileHandle, Stage)` is fine, if you just want to create some actors and put them on a `Stage`.
 
-But most views require some direct to specific actors. Accessing ID-mapped actors with `LmlParser#getActorsMappedByIds()` after parsing is an option, but it tedious, uses magic ID strings (or a ton of constants) and needs casting, so it might not be a maintainable option in the long run. However, there's an alternative.
+But most views require direct access to specific actors. Accessing ID-mapped actors with `LmlParser#getActorsMappedByIds()` after parsing is an option, but it gets tedious, uses magic ID strings (or a ton of constants) and needs constant casting from `Actor`, so it might not be a maintainable option in the long run. However, there's a much cleaner alternative.
 
 There are a few `LmlParser#createView` methods that consume view class or view object as an argument. The view can - but does not have to - implement `LmlView` interface. If it does, `LmlView#getStage()` method will be called after parsing and root actors will be appended to the view's `Stage`.
 
