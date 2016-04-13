@@ -1,5 +1,7 @@
 ***Note:*** *all examples on this and other tutorial pages are using `1.6+` version syntax, with `:` as macro marker. Older version feature `@` as macro sign and might not fully support some of the mentioned features. Please, use the latest official version of the library or snapshot release.*
 
+# Basics
+
 LML is a HTML-inspired markup language designed to be parsed to `Scene2D` widgets, allowing you to quickly create your views. Thanks to powerful macros, you this is not just a simple data format (like Android UI) - you can use loops, conditionals, iterations and other tools to easily customize your templates.
 
 LML uses a XML-like structure. While LML templates can be valid XML, the parser is much more forgiving. Your file does not have to use a single root tag or quotations in attributes. In all examples below, the default syntax characters from version `1.6+` are going to be used.
