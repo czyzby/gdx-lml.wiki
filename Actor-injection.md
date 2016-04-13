@@ -94,3 +94,5 @@ myView.render(); // stage: act() + draw()
 myView.dispose() // stage: dispose()
 ```
 Methods and fields are also extracted from and filled in superclasses, so you can use `@LmlActor`, `@OnChange` and `@LmlAction` annotations in your own abstract views - they should work. If they don't, blame me (and let me know). 
+
+`LmlApplicationListener` allows you to manage multiple `AbstractLmlView` instances. What LibGDX `Game` is to `Screen`, `LmlApplicationListener` is the same thing to `AbstractLmlView`. [[Your first LML application]] explains the usage of `LmlApplicationListener` in detail.
