@@ -405,9 +405,9 @@ Much more readable, don't you think?
 
 `FirstView` features `@LmlAction`-annotated method that can be attached as listener or simply invoked in `first.lml` template. This method, however, will not be available in `another.lml`. There are times when you want to share some global actions across all views - examples of such actions could be sound set up, view changing or locale reload. While you could create your abstract class (extending `AbstractLmlView`) packed with these methods and make all your views extend it, there is a simpler solution: using an `ActionContainer`.
 
-Now we're going to create our class that implements the `ActionContainer` interface. It can be located anywhere, but since we use reflection to access its methods, it has to be included in GWT reflection. Since our `views` package is already included, let's just create `actions` package inside `views`.
+Now we're going to create our class that implements the `ActionContainer` interface. It can be located anywhere, but since we use reflection to access its methods, it has to be included in GWT reflection pool. Our `views` package is already included in `gwt.xml`, let's just stick with that and create `actions` package inside `views`.
 
-Now create `Global` class inside `actions` package:
+Now create a class (for example, `Global`) inside `actions` package:
 ```
         public class Global implements ActionContainer {
         }
