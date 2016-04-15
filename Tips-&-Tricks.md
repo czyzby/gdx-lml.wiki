@@ -159,3 +159,7 @@ I know that tutorials and code snippets are usually a more pleasant way of learn
 - macro classes - usually ending with `-LmlMacroTag`, these classes are arguably one of the best documented parts of LML. Javadocs usually explain their purpose and include usage examples written with default LML syntax.
 
 When using DTD (with generated comments), you can easily find out the name of the class handling a particular tag/attribute: a comment with class name will proceed its definition. Most IDEs handle `CTRL click` equivalent, which will take you directly from your `.lml` file to the correct line in `.dtd` definition, so you can navigate through DTD files without significant problems.
+
+### Use LmlApplicationListener if you want LML to handle your views
+
+What LibGDX `Game` is to `Screen`, `LmlApplicationListener` is the same thing to `AbstractLmlView` - only packed with more features. It will handle views management for you, providing customizable smooth screen transitions. It eases `LmlParser` building and DTD schema generation. You just have to implement your views and write their `.lml` files, and `LmlApplicationListener` will handle rendering, resizing and most other *boilerplate* actions for you. [[Your first LML application]] features a good usage example.
