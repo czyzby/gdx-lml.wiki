@@ -122,7 +122,7 @@ Create `views` package. LML uses some reflection you make your life easier, so i
 ```
 	      <extend-configuration-property name="gdx.reflect.include" value="com.github.czyzby.views" />
 ```
-I'm afraid this is how GWT works and we just have to deal with it. If you get any "`Couldn't find Type for class`" exceptions in runtime, this is 99.9% because some class not included in reflection pool and it should. When extensively using reflection, prepare to get this kind of error for the most unexpected classes.
+I'm afraid this is how GWT works and we just have to deal with it. If you get any "`Couldn't find Type for class`" exceptions in runtime, this is 99.9% because some class was not included in reflection pool and it should have been. When extensively using reflection, prepare to get this kind of error for the most unexpected classes.
 
 Anyway, back to Java. Create a `FirstView` class in your `views` package. Make it extend `AbstractLmlView`. You'll notice that you need to pass a `Stage` instance to `AbstractLmlView` constructor - for now, we can use the default no-argument `Stage` constructor to create one. Override `getTemplateFile()` method with path to the `.lml` file representing this view. Your view should look like this:
 ```
@@ -142,7 +142,7 @@ Anyway, back to Java. Create a `FirstView` class in your `views` package. Make i
             }
         }
 ```
-(Side note: view ID should not collide with any action containers, but it's not used anywhere else except inside LML templates. You could even use the same ID for your every view, as long as there are no other `ActionConstainers` with the same ID in your application. More on `ActionContainers` later.)
+(Side note: it's better to keep view IDs unique. While collisions will not crush your application, you won't be able to use some certain features. A good rule of thumb: whether you choose an ID for action container, view or an actor, keep try to keep it unique across the application.)
 
 We referenced a file with `views/first.lml` path, but it doesn't exist yet. We should change that.
 
@@ -329,7 +329,7 @@ If you run the application now, you'll finally be able to interact with the GUI.
 
 ### Creating more views
 
-The tutorial suggested that `LmlApplicationListener` manages *plural* views, but so far we've got just one. Adding new views is trivial so, let's just create one - *because we can* (TM).
+The tutorial suggested that `LmlApplicationListener` manages *plural* views, but so far we've got just one. Adding new views is trivial, so let's just create one - *because we can* (TM).
 
 We should start with the Java class. As you can imagine, writing this tutorial fills me with excitement (every programmer *loves* creating documentation), so I'm going to name my class `YetAnotherView`. You're free to name yours however you like.
 
@@ -357,9 +357,11 @@ Now create the template at `views/another.lml` in the assets folder:
 <window>
 </window>
 ```
-It will display an empty window, but this is pretty much all we need to prove that changing screens work.
+It will display an empty window, but this is pretty much all we need to prove that changing screens works.
 
-You can change the current screen in a few ways. If you want to do in Java (in a listener method, for example), you can call `LmlApplicationListener#setView(Class)` method. This will create an instance of the view - if one isn't already constructed, - hide current screen and begin showing the next one. However, creating a new method for transition to each screen can quickly get tedious - that's why `LmlApplicationListener` adds some default actions that you can use in your LML templates. One of them is `setView` - as soon as the event occurs, actor's ID will be extracted and the referenced view will be displayed. We're going to use that mechanism to do from `first.lml` to `another.lml`.
+You can change the current screen in a few ways. If you want to do it in Java (in a listener method, for example), you can call `LmlApplicationListener#setView(Class)` method. This will create an instance of the view - if one isn't already constructed, - hide current screen and begin showing the next one. This is very convenient if you want to switch current screen in your regular Java code.
+
+However, creating a new LML listener method for transition to each screen can quickly get tedious - that's why `LmlApplicationListener` adds some default actions that you can use in your LML templates. One of them is `setView` - as soon as the event occurs, actor's ID will be extracted and the referenced view will be displayed. We're going to use that mechanism to go from `first.lml` to `another.lml`.
 
 Add this button in `first.lml`:
 
@@ -452,7 +454,7 @@ back=Go back
 exit=Exit
 ```
 
-Now we need to provide another `bundle.properties` file for our alternative language. Since Polish and English are the only languages that the humble author of this tutorial currently speak fluently, you can use this `bundle_pl.properties` and trust him that it's well-translated. More or less:
+Now we need to provide another `bundle.properties` file for our alternative language. Since Polish and English are the only languages that the humble author of this tutorial currently speaks fluently, you can use this `bundle_pl.properties` and trust him that it's well-translated. More or less:
 ```
 firstTitle=M\u00F3j pierwszy widok.
 helloWorld=Witaj \u015Bwiecie!
@@ -494,9 +496,9 @@ You might have noticed that `onchange="exit"` action was used. `exit`, like `set
 
 ### *Actual* content assist
 
-Your IDE might be smart enough to automatically end tags or even suggest you some of the values that you used previously in current `.lml` file, but this is nothing compared to the content assist in Java. Fortunately, LML supports generation of DTD schema using your customized parser. When you hook up DTD file to `.lml` and open it with XML editor, your IDE should properly assist you with your templates.
+Your IDE might be smart enough to automatically end tags or even suggest you some of the values that you used previously in current `.lml` file, but this is nothing compared to the content assist in Java. Fortunately, LML supports generation of DTD schema based on your customized parser. When you hook up DTD file to `.lml` and open it with XML editor, your IDE should properly assist you with your templates.
 
-If you're really lazy, you can use pre-generated DTD files from `gdx-lml` repository, but generation your custom DTD - with any new tags, macros and attributes you added - is awfully simple. You can either use `Dtd` class API or `LmlApplicationListener#saveDtdSchema(FileHandler)` method. Try modifying your `create()` method:
+If you're really lazy, you can use pre-generated DTD files from `gdx-lml` repository, but generating custom DTD - with any new tags, macros and attributes you added - is awfully simple. You can either use `Dtd` class API or `LmlApplicationListener#saveDtdSchema(FileHandler)` method. Try modifying your `create()` method:
 ```
         @Override
         public void create() {
@@ -510,7 +512,7 @@ If you're really lazy, you can use pre-generated DTD files from `gdx-lml` reposi
             saveDtdSchema(Gdx.files.local("lml.dtd"));
         }
 ```
-This will generate `lml.dtd` file in the working directory of your desktop application. This might vary depending on how you run it - it might be the `desktop` project folder, `core` project folder or even the whole project root folder. Anyway, locate the generated file and move it to the `core` folder. Do *not* put it in the `assets` folder - DTD file is not needed at runtime, only during development. Assuming your `assets` folder is in `core` and `lml.dtd` is directly in `core` directory, this is how you can include the DTD in `assets/views/first.lml`:
+This will generate `lml.dtd` file in the working directory of your desktop application. This might vary depending on how you run it - it might be the `desktop` project folder, `core` project folder or even the whole project root folder. Locate the generated file and move it to the `core` folder. Do *not* put it in the `assets` folder - DTD file is not needed at runtime, only during development. Assuming your `assets` folder is in `core` and `lml.dtd` is directly in `core` directory, this is how you can include the DTD in `assets/views/first.lml`:
 
 
 ```
