@@ -12,4 +12,5 @@
     * [[Macros]]
   * [[Your first LML application]]
   * [[Tips & Tricks]]
+    * [[Optimizing LML]]
   * [[Actors and macros]]
