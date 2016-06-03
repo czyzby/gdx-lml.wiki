@@ -465,7 +465,7 @@ changeLanguage=Zmie\u0144 j\u0119zyk!
 back=Wr\u00F3\u0107
 exit=Zamknij
 ```
-It looks awful due to UTF characters usage, but it will print nicely.
+It looks awful due to UTF characters usage, but it will print nicely. It would *probably* work if you used "native" characters, but it's safer to use UTF codes directly. (Note that it isn't LML's fault, that's how LibGDX works.) Anyway, Eclipse will automatically convert problematic characters to their UTF codes if you set file encoding to UTF-8, and IntelliJ can do it under the hood if you check `Transparent native-to-ascii conversion` option in `Settings` to true.
 
 Now, let's go back to `another.lml` and fill its window:
 ```
