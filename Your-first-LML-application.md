@@ -529,4 +529,4 @@ Knowing the API is one thing, but understanding it is something entirely differe
 
 ## Thanks!
 
-I hope you enjoyed this little tutorial. The sources of this project are available in `examples/gdx-lml-vis-wiki` folder in the main repository. Make sure to check out other LML sample projects for more advanced features - especially `gdx-lml-tests` and `gdx-lml-vis-tests`, which explain usage of all existing tags. Check out this application [on-line](http://czyzby.github.io/gdx-lml/wiki).
+I hope you enjoyed this little tutorial. The sources of this project are available in `examples/gdx-lml-vis-wiki` folder in the main repository. Make sure to check out other LML sample projects for more advanced features - especially [`gdx-lml-tests`](https://github.com/czyzby/gdx-lml/tree/master/examples/gdx-lml-tests) and [`gdx-lml-vis-tests`](https://github.com/czyzby/gdx-lml/tree/master/examples/gdx-lml-vis-tests), which explain usage of all existing tags. Check out this application [on-line](http://czyzby.github.io/gdx-lml/wiki).
