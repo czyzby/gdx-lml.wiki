@@ -10,6 +10,7 @@
     * [[Parsing]]
     * [[Actor injection]]
     * [[Macros]]
+    * [[Style sheets]]
   * [[Your first LML application]]
   * [[Tips & Tricks]]
     * [[Optimizing LML]]

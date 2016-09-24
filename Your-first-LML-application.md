@@ -65,6 +65,10 @@ If you're using Eclipse, you might want to modify `tasks.eclipse.doLast`. While 
 
 Now you're ready to run `gradle idea` or `gradle eclipse` task to generate projects for your IDE - or simply load the whole thing as a Gradle project.
 
+#### Alternatives
+
+The official *gdx-setup* application has its flaws, it's not a secret. Fortunately, there's an [alternative unofficial *gdx-setup* application](https://github.com/czyzby/gdx-setup) that I heavily contributed to. Not only is its Gradle setup correct, but also you can choose among multiple project templates - including basic LML applications examples. For the needs of this tutorial though, so-called "classic" template is enough, as it will show how to include LML in your project step by step.
+
 ### Including LML in your code
 
 Writing HTML-like templates should be natural for you, but you might be asking yourself how to actually *use* them in your Java code. LML gives you several options to do so - we'll explore the one that requires the least work on your part.
@@ -529,4 +533,4 @@ Knowing the API is one thing, but understanding it is something entirely differe
 
 ## Thanks!
 
-I hope you enjoyed this little tutorial. The sources of this project are available in `examples/gdx-lml-vis-wiki` folder in the main repository. Make sure to check out other LML sample projects for more advanced features - especially [`gdx-lml-tests`](https://github.com/czyzby/gdx-lml/tree/master/examples/gdx-lml-tests) and [`gdx-lml-vis-tests`](https://github.com/czyzby/gdx-lml/tree/master/examples/gdx-lml-vis-tests), which explain usage of all existing tags. Check out this application [on-line](http://czyzby.github.io/gdx-lml/wiki).
+I hope you enjoyed this little tutorial. The sources of this project are available in `examples/gdx-lml-vis-wiki` folder in the main repository. Make sure to check out other LML sample projects for more advanced features - especially [`gdx-lml-tests`](https://github.com/czyzby/gdx-lml/tree/master/examples/gdx-lml-tests) and [`gdx-lml-vis-tests`](https://github.com/czyzby/gdx-lml/tree/master/examples/gdx-lml-vis-tests), which explain usage of all existing tags. Check out this application [on-line](http://czyzby.github.io/gdx-lml/wiki). Now consider going through other tutorials - see the table of contents.

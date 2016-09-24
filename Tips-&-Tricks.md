@@ -163,3 +163,7 @@ When using DTD (with generated comments), you can easily find out the name of th
 ### Use LmlApplicationListener if you want LML to handle your views
 
 What LibGDX `Game` is to `Screen`, `LmlApplicationListener` is the same thing to `AbstractLmlView` - only packed with more features. It will handle views management for you, providing customizable smooth screen transitions. It eases `LmlParser` building and DTD schema generation. You just have to implement your views and write their `.lml` files, and `LmlApplicationListener` will handle rendering, resizing and most other *boilerplate* actions for you. [[Your first LML application]] features a good usage example.
+
+### Prefer style sheets over custom macros
+
+As a rule of thumb: if you wrap a *single* actor with a macro, consider if a set of the default attributes would be enough to set it up. If yes, do not use macros. [[Style sheets]] page explains why default attributes are usually more convenient.
