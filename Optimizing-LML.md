@@ -27,3 +27,7 @@ This one is pretty obvious, but not always possible or convenient. If you create
 
 ### Use `LmlUtilities#clearLmlUserObject` or `LmlUtilities#clearLmlUserObjects`
 This will clear user objects (see `Actor#setUserObject`) recursively. LML exploits user object mechanism to store various meta-data, including `Table`'s `Cells`, `Tree`'s `Nodes`, and additional settings that are unavailable in vanilla `Scene2D`. Again, memory footprint shouldn't be that big - and some meta-data is **useful even at runtime**, like stage attachers - but if you invoke these methods on your actors after adding them to `Stage` and nothing crashes, you can just leave it that way and enjoy having less objects at runtime. Just don't come running with new bug issues, because you have been warned.
+
+### Set `Lml#EXTRACT_UNANNOTATED_METHODS` to `false`
+
+When this setting is turned on (the default), LML will go through all methods of your registered `ActionContainer` instances, even if they are not annotated with `@LmlAction`. This can significantly influence action lookup time.
