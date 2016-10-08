@@ -1,7 +1,7 @@
 # Parsing
 
 To actually parse the LML templates, you need to create an instance of `LmlParser` with your customized settings. The easiest way to do that is to use `Lml` or `VisLml` (when using `gdx-lml-vis`) static utilities, both of which feature a `parser()` method returning a parser builder. For example, this code snippet creates a `LmlParser` with **VisUI** syntax, a custom `I18NBundle` for localization and a global `ActionContainer`:
-```
+```Java
 VisLml.parser()
   // Registering i18n:
   .i18nBundle(I18NBundle.createBundle(Gdx.files.internal("bundle")))
@@ -11,7 +11,7 @@ VisLml.parser()
 ```
 There are 2 basic ways of creating actors from LML templates:
 - `parseTemplate` methods: they consume a `FileHandle` or template as simple `String` and return `Array<Actor>`. The array will contain all root actors from the parsed template. For example, given this template:
-```
+```XML
 <!-- example.lml -->
 <button/>
 <label>Text.</label>
