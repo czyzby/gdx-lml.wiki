@@ -10,13 +10,13 @@ label=Some content.
 maybe=true
 ```
 ...this template:
-```
+```XML
 <table>
   <label expand=@maybe>@label</label>
 </table>
 ```
 ...would be processed like this:
-```
+```XML
 <table>
   <label expand=true>Some content.</label>
 </table>
@@ -24,7 +24,7 @@ maybe=true
 This allows you not only to have your game fully localized with little effort, but also have different settings chosen based on the language. For example, you can extract some padding values from i18n bundle, with each language having unique paddings that work best with the lengths of text in this particular translation.
 
 You can also easily register `I18NBundle` while constructing your parser with:
-```
+```Java
 Lml.parser().i18nBundle(I18NBundle.createBundle(Gdx.files.internal("bundle")))
     // TODO Other parser settings.
     .build();
