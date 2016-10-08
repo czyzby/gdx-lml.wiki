@@ -3,7 +3,7 @@
 # Actions
 
 Any value can also be extracted from a method result. By registering a `ActorConsumer` (handles single action, not based on reflection) or `ActionContainer` (its methods are scanned and can be invoked by their names), you can access your regular Java code in LML templates. For example, by registering this consumer:
-```
+```Java
   lmlData.addActorConsumer("labelPadding", new ActorConsumer<Integer, Label>() {
     @Override
     public Integer consume(Label actor) {
@@ -12,7 +12,7 @@ Any value can also be extracted from a method result. By registering a `ActorCon
   });
 ```
 ...you can assign padding value like this:
-```
+```XML
 <table>
   <label pad=$labelPadding>Label</label>
 </table>
@@ -20,7 +20,7 @@ Any value can also be extracted from a method result. By registering a `ActorCon
 As you can see, default method invocation marker is `$`. This will look for a method mapped to "labelPadding", invoke it with the `Label` as its argument, and assign the returned value to the argument. (Method result is not assigned directly in most cases; it's converted to a String and then into the required type - in this case: a float.)
 
 Hovewer, this syntax in pre-Java 8 (lambdas) gets tiring fast. Instead, you might want to create a class implementing `ActionContainer` interface and have its methods invoked by reflection (don't worry; it's not nearly as heavy as you might think on modern CPUs):
-```
+```Java
 public class ExampleContainer implements ActionContainer {
   public int getLabelPadding(Label label) {
     return label.getText().length;
@@ -36,7 +36,7 @@ lmlData.addActionContainer("paddingHandler", new ExampleContainer());
 Now you can use access "getLabelPadding" (for labels only) and "getPadding" (for any widget) methods: they will be mapped to keys matching their names. If the method has one argument, it will be invoked with the actor that contains the method reference; if the method has no arguments, it will be simply invoked.
 
 You can easily register action containers and actor consumers during parser building:
-```
+```Java
 Lml.parser()
         // Registering an ActorConsumer implementation:
         .action("id", new MyActorConsumer())
@@ -47,14 +47,14 @@ Lml.parser()
 ```
 
 Note that there can be multiple action containers with the same method name; if you don't specify action container ID, the method will be extracted, but from an undetermined container. Following the previous example, both action references result in `getPadding()` invocation, but the second one always gets the correct container:
-```
+```XML
 <table>
   <button padding=$getPadding/>
   <button padding=$paddingHandler.getPadding/>
 </table>
 ```
 You can also assign a single method to a different name - or even multiple names - by using `@LmlAction` annotation. For example:
-```
+```Java
 @LmlAction({ "pad", "padding", "defaultPad" })
 public float getPadding() {
   return 4f;
