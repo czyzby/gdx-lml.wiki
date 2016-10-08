@@ -9,7 +9,7 @@ There are a few `LmlParser#createView` methods that consume view class or view o
 `LmlView` can also be an `ActionContainer`. There is even an abstract base prepared for this kind of situation: `AbstractLmlView` (you just have to pass a `Stage` to the constuctor, choose a unique view ID and that's it). If a view passed to the `LmlParser` implements `ActionContainer` interface, it will be added as an action container with ID returned by LmlView#getViewId() before parsing. The action container will be removed after parsing, so it is not available for other views.
 
 The biggest advantage of using a `#createView` method is the fact that passing the ID-mapped actors to Java is handled for you. For example, you consider this template:
-```
+```XML
 <table id=root>
   <button id=main>@main</button>
   <button id=credits>@credits</button>
@@ -17,7 +17,7 @@ The biggest advantage of using a `#createView` method is the fact that passing t
 </table>
 ```
 Let's say you need a reference to your root table - to add actions changing the look of the whole structure - and a collection with your buttons for some fancy effects when you change screens. If you let the LML parser create your view, it will look for annotated fields and inject the actors that you need:
-```
+```Java
 @LmlActor("root")
 private Table table;
 @LmlActor({ "main", "credits", "exit" })
@@ -32,7 +32,7 @@ These fields will be filled after parsing of the LML template. As you probably a
 There is no point in initiating collection fields yourself - they will be created for you.
 
 `@LmlActor` annotation is also accepts LML arrays, so the second field could look like this:
-```
+```Java
 @LmlActor("main;credits;exit")
 private ObjectSet<Button> buttons;
 ```
@@ -43,7 +43,7 @@ There is also `@OnChange` annotation that you can use on your fields. They will 
 Custom change processors can be easily added to `LmlData` with `#addOnChangeProcessor(OnChangeProcessor)`. See `AbstractOnChangeProcessor` for a decent `OnChangeProcessor` base.
 
 An example of your typical view with some mock-up functionalities:
-```
+```Java
 public class MyView extends AbstractLmlView {
   @LmlActor("button")
   private Button someButton;
