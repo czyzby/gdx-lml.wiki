@@ -6,7 +6,7 @@ Similarly to `I18NBundle`, `Preferences` objects can be also passed to LML templ
 #sound.volume
 ```
 
-The first line will look for "vSync" preference in the default registered `Preferences` object. The second will look for `"volume"` preference in `Preferences` mapped to `"sound"` key.
+The first line will look for `"vSync"` preference in the default registered `Preferences` object. The second will look for `"volume"` preference in `Preferences` mapped to `"sound"` key.
 
 Registration:
 ```Java
