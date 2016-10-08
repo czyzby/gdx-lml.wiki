@@ -10,7 +10,7 @@ The problem: we want all our windows to have just **one column** and to **center
 
 This is exactly what the custom macros were meant to do: allow you to "insert" code snippets modifiable with some parameters. A basic window macro would look like this:
 
-```
+```XML
 <:macro alias="window" replace="content">
   <window oneColumn="true" titleAlign="center">
     {content}
@@ -20,7 +20,7 @@ This is exactly what the custom macros were meant to do: allow you to "insert" c
 
 How does it work? Each time you use `<:window>` macro (see example below), it will construct a `<window>` tag with `oneColumn` and `titleAlign` attributes predefined. All of its children tags will be passed to the macro and replace `{content}` argument. Basically, this:
 
-```
+```XML
 <:window>
   <label>Will become the content</label>
 </:window>
@@ -28,7 +28,7 @@ How does it work? Each time you use `<:window>` macro (see example below), it wi
 
 ...would be evaluated to this:
 
-```
+```XML
 <window oneColumn="true" titleAlign="center">
   <label>Will become the content</label>
 </window>
@@ -37,7 +37,7 @@ How does it work? Each time you use `<:window>` macro (see example below), it wi
 However, you will quickly notice that additional attributes do not get passed to our `<window>` actor tag. Macros do allow to define custom arguments - and even pass their default values - so we can refactor the window macro when needed:
 
 
-```
+```XML
 <:macro alias="window" replace="content" oneColumn="true" title="">
   <window title="{title}" oneColumn="{oneColumn}" titleAlign="center">
     {content}
@@ -57,7 +57,7 @@ As you can imagine, this can quickly get tedious. While macros are powerful and 
 
 Arguments in LML can be used pretty much *anywhere*, including tags. Arguments can be defined at runtime with multiple macros or added before parsing. They use `{verySimpleSyntax}`, and you can think of them as simple *find-and-replace*ments. We can define the default attributes as a code snippet inside an argument. You can do it before parsing:
 
-```
+```Java
 Lml.parser()
     // TODO Setup LML parser.
     .argument("windowDefaults", "oneColumn=true titleAlign=center").build();
@@ -65,13 +65,13 @@ Lml.parser()
 
 ...or at runtime:
 
-```
+```XML
 <:assign key="windowDefaults">oneColumn="true" titleAlign="center"</:assign>
 ```
 
 Now you can use the argument *inside* all `<window>` tags that you want to modify. This breaks XML syntax, but gets the job done.
 
-```
+```XML
 <window title="Title" {windowDefaults}>
   ...
 </window>
@@ -87,7 +87,7 @@ Using LML style sheets, you can choose default values of attributes applied to t
 
 Once you add default values for `oneColumn` and `titleAlign` attributes to `window` tag, you will no longer have to use any specific syntax to apply their values: all `<window>` tags will have the values set automatically.
 
-```
+```XML
 <!-- Automatically "adds" oneColumn=true titleAlign=center: -->
 <window>...</window>
 
@@ -104,7 +104,7 @@ That goes without saying, but this is one of the most convenient ways of applyin
 
 `LmlStyleSheet` instance is responsible for managing so-called styles (default values of attributes). This interface is heavily commented, so you're free to explore the Javadocs, but it basically comes down to this:
 
-```
+```Java
 String tag = "window";
 String attribute = "oneColumn";
 String defaultValue = "true";
@@ -113,7 +113,7 @@ sheet.addStyle(tag, attribute, defaultValue);
 ```
 As you can see, it consumes 3 strings: tag name to modify, attribute name to set and default value to apply. If you find it more convenient, you can also set the styles during parser building:
 
-```
+```Java
 String tag = "window";
 String attribute = "titleAlign";
 String defaultValue = "center";
@@ -128,20 +128,20 @@ Since you usually don't want to mix views (LML data) with services (Java code), 
 
 `<:style>` macro allows to define styles in LML templates. The macro consumes at least 2 arguments: tag and attribute names. You can pass the default value as third attribute or between macro tags:
 
-```
+```XML
 <:style window oneColumn true/>
 <:style window titleAlign>center</:style>
 ```
 
 You can optionally use named attributes to support XML syntax:
-```
+```XML
 <:style tag="window" attribute="oneColumn" value="true"/>
 <:style tag="window" attribute="titleAlign">center</:style>
 ```
 
 Both tags and attributes accept LML arrays, so you can modify multiple tags and attributes at once:
 
-```
+```XML
 <:style tag="table;window" attribute="tablePadTop;tablePadBottom" value="4"/>
 ```
 
@@ -152,7 +152,7 @@ Again, this is not the fastest or the most pleasant way to define styles, but it
 Using LML Style Sheet files is the default way of defining styles. LSS supports CSS-like syntax, which allows you to quickly set the default values of attributes. There are no powerful selectors like the ones CSS supports, but it is usually good enough to get the job done.
 
 To set up the `<window>` tag like in the other examples, our style sheet would look somewhat like this:
-```
+```CSS
 window {
   oneColumn: true;
   titleAlign: center;
@@ -160,7 +160,7 @@ window {
 ```
 To read and apply the file, you need to pass it to the `LmlParser`:
 
-```
+```Java
 lmlParser.parseStyleSheet(Gdx.files.internal("path/to/sheet.lss"));
 
 // Or - parse sheet during building:
@@ -171,7 +171,7 @@ Lml.parser()
 
 You can modify multiple tags at once by passing multiple tag names before the styles block. Tag names can be *optionally* separated with commas.
 
-```
+```CSS
 window, dialog {
   oneColumn: true;
   titleAlign: center;
@@ -180,7 +180,7 @@ window, dialog {
 
 Inheritance is also supported by adding `.` before the inherited tag name. In the example below, **all** `<window>` tag default attributes will be copied to `<dialog>` tag. You can inherit from as much tags as you want to.
 
-```
+```CSS
 window {
   oneColumn: true;
   titleAlign: center;
@@ -195,7 +195,7 @@ While this does not exactly match the default CSS behavior, most IDEs with CSS f
 
 Comments start with `/*` and end with `*/`. Just so you know, comments should work *anywhere*. And when I say *anywhere*, I mean even **inside** tags, attributes, and default values. Basically, you could put a comment before and after each and every valid character and it would still *just work*. Comments and not supported with a simple find-and-replace either, so even if you use comments, line numbers in exceptions are still correct. This is a valid LML style sheet:
 
-```
+```CSS
 /* Comment. */ window/* Comment. */,/* Comment. */ dia/* Comment. */log {/* Comment. */
   oneColumn: tr/* Comment. */ue;/* Comment. */
   title/* Comment. */Align: cen/* Multiline
