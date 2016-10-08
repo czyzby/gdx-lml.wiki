@@ -3,7 +3,7 @@ Macros are based on a powerful mechanism provided by the LML. Their syntax is si
 Here I will go only through the basics by showing you some macro invocations. Most macros support both unnamed (for prototyping and less boilerplate code) and named parameters (for valid XML and readability). Unnamed attributes have to follow a specific order, while named attributes can be passed in any order.
 
 Imports:
-```
+```XML
 <:import someOtherTemplate.lml />
 <:import path="someOtherTemplate.lml" />
 Finds internal file "someOtherTemplate.lml" and includes its content in the place of invocation.
@@ -16,7 +16,7 @@ Finds internal file "someTemplateWithArguments.lml" and replaces all {argumentNa
 Imports a local file instead of internal. Similar macros exists for classpath, external and absolute files.
 ```
 Arguments:
-```
+```XML
 <:assign argumentKey argumentValue/>
 <:assign key="argumentKey" value="argumentValue"/>
 Assigns "argumentValue" to {argumentKey} argument. All arguments mapped to "argumentKey" after this macro will be replaced with "argumentValue" (unless the argument is reassigned again).
@@ -47,7 +47,7 @@ Invokes a method (consuming the label parent) mapped to "methodId" and assigns i
 Looks for a method consuming String, invokes it with "Method argument" argument and assigns its result to {argumentKey}.
 ```
 Iteration:
-```
+```XML
 <:each element="array0;array1 range=range[0,2]">
   {each:index}: {element} {range}
 </:each>
@@ -81,7 +81,7 @@ value3
 ```
 
 Null checks:
-```
+```XML
 This might seem uncommon in LML templates, where everything is a plain string, but such macros have their uses. One of them being validation of LML arguments and method results.
 
 <:notNull {argument}>
@@ -110,7 +110,7 @@ Shows label only if any of the arguments is present.
 Any conditional or null check macro can include an "else" value following this syntax: <:tagUsedToOpenMacro:else/>
 ```
 Conditionals:
-```
+```XML
 <:if {loop:index}%4=0>
   <label row=true/>
 </:if>
@@ -131,7 +131,7 @@ This macro finds i18n bundle line mapped to "bundleLine" and checks if its longe
 This condition evaluates to true if result of method mapped to "action" equals decremented "for:index" argument value or if the "marker" argument equals ignore case "continue" string. As you can see, parenthesis support is available.
 ```
 Calculations, data manipulation:
-```
+```XML
 <:calculate argumentName text + (5^3 / --(-2 + 1 * 28)) />
 <:calculate key="argumentName" value="text + (5^3 / --(-2 + 1 * 28))" />
 
@@ -150,7 +150,7 @@ Both of these macros assign "text5" to {argumentName} LML argument (5^3=125, -2+
 This makes 4 labels (with text extracted from i18n bundle lines: bundleLine0-bundleLine3). Since the calculation result is a boolean, it can be easily used as an actor attribute. In this example, when loop index is not even (1, 3), it adds a table row thanks to "row=true" attribute. {makeRow} will take these values: false (0 iteration), true (1), false (2), true (3).
 ```
 Comments:
-```
+```XML
 Normally, HTML comment syntax is used:
 
 <!-- This is a comment. -->
@@ -169,7 +169,7 @@ Custom macros:
 You can make your own macro parsers in Java, but I doubt there will be many people trying to modify the parsers and processors themselves. (If anyone is willing, I can make some tutorial.) There is a much more convenient way: using the meta-macro that allows you to register new macro parsers from within the templates. The text below is a copy from my meta-macro docs, as this is a pretty important part of the macro world.
 
 Meta macro tag allows to create custom macros from within LML templates. It basically modifies LML syntax to include new macro tags, parsed from the data it receives. First attribute is an LML array of macro aliases. The second (optional) attribute is the name of the data between tags argument in evaluated macro. The rest are custom attributes expected by the macro. For example:
-```
+```XML
  <:macro newActor><actor/></:macro>
  <:macro alias="newActor"><actor/></:macro>
 
@@ -178,7 +178,7 @@ Meta macro tag allows to create custom macros from within LML templates. It basi
  
 This is a very simple macro that adds a single tag on evaluation. It is not prepared to handle content between tags and does not have any extra arguments. After invoking (second line in the example), it will spawn a single tag: `<actor/>`.
 
-```
+```XML
  <:macro newActor "" id><actor id={id}/></:macro>
  <:macro alias="newActor" replace="" id><actor id={id}/></:macro>
 
@@ -189,7 +189,7 @@ This is a very simple macro that adds a single tag on evaluation. It is not prep
  
 In this updated example, we added two arguments: empty quotation (as we still don't want to parse data between macro tags) and id attribute. Value assigned to "id" will replace all `{id}` arguments in the macro. First and second evaluation will produce `<actor id=actorId/>` attribute: note that both named ("id=actorId") and unnamed ("actorId") attribute passing is valid, as long as named and unnamed attributes are not mixed. If you use named attributes, you can pass attributes in any other; if you use unnamed attributes, their passing order must match declaration order. The third evaluation example will produce an actor with a null ID, as we didn't pass the attribute and it was replaced by null.
 
-```
+```XML
  <:macro newActor "" id=defaultId><actor id={id}/></:macro>
  <:macro alias="newActor" replace="" id="defaultId">
    <actor id={id}/>
@@ -201,7 +201,7 @@ In this updated example, we added two arguments: empty quotation (as we still do
  
 In this example, we added a default value to the "id" attribute. Now, if macro is evaluated without "id" attribute set, `{id}` will be replaced with default value. First invocation will produce `<actor id=actorId/>`, second - `<actor id=defaultId/>`. Note that quotations on default value - as well as on any attribute - are optional.
 
-```
+```XML
  <:macro newActor content><actor id={content}/></:macro>
  <:macro alias="newActor" replace="content">
    <actor id={content}/>
@@ -212,7 +212,7 @@ In this example, we added a default value to the "id" attribute. Now, if macro i
 
 In this example, we replaced second attribute with "content", allowing us to use data between macro tags to be used inside our defined macro. Macro invocation will produce `<actor id=actorId/>` tag, replacing `{content}` with data passed between tags.
 
-```
+```XML
 <:macro alias="dialog" replace="content" title includeCloseButton="true">
   <dialog title={title} defaultPad=4>
     {content}
