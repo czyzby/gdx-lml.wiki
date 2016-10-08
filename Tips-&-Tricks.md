@@ -10,7 +10,7 @@ To make sure that you use the latest snapshot version, run Gradle tasks with `--
 
 It's much easier to translate your application or replace all occurrences of a certain text when you use i18n bundles rather than plain strings. It's even easier when you don't have to deal with clunky Java `I18NBundle` API and you can just proceed a string with `@` to extract it from the bundle. Say hello to your favorite search engine, look up `LibGDX i18n`, create `myBundle.properties` file, pass `I18NBundle` to `LmlParser` using `[Vis]Lml.parser().i18nBundle(I18NBundle.createBundle(Gdx.files.internal("myBundle")));` and enjoy your localized application. `gdx-autumn-mvc-simple` example project has more than one language version, you can check it out in action. `gdx-lml-vis-websocket` example also uses i18n (and pure `gdx-lml-vis` rather than `gdx-autumn-mvc` - one of my other libraries).
 
-### Use @LmlAction on every method available in LML templates
+### Use `@LmlAction` on every method available in LML templates
 
 When you register an `ActionContainer`, all its methods are automatically available in LML templates. You can just use their names in LML templates and it will simply *work*. For the most part. You should still choose to annotate every method expected to use in LML templates with `@LmlAction` for the following reasons:
 
@@ -31,7 +31,7 @@ Some IDEs (like IntelliJ) allow to `CTRL + click` on tags and attributes and red
 It's tempting to import an external LML template. For example, you might want to create something like this at some point:
 
 `header.lml`
-```
+```XML
         <table>
           <!-- {content} is provided by the importer. -->
           <label>{content}</label>
@@ -39,7 +39,7 @@ It's tempting to import an external LML template. For example, you might want to
         </table>
 ```
 `actualView.lml`
-```
+```XML
         <table>
           <:import path="header.lml" replace="content">@myTitle</:import>
           <!-- Rest of view -->
@@ -51,7 +51,7 @@ You can pass the `{content}` attribute, so you're fine, right? Wrong. First of a
 Instead, define a single file with your macros:
 
 `myMacros.lml`
-```
+```XML
         <:macro header content vertical="false">
           <!-- {vertical} is an optional attribute that defaults to false -->
           <table oneColumn="{vertical}">
@@ -62,7 +62,7 @@ Instead, define a single file with your macros:
         </:macro>
 ```
 `actualView.lml`
-```
+```XML
         <table>
           <!-- vertical attribute is optional - if you don't pass it, it will
                become "false". -->
@@ -71,7 +71,7 @@ Instead, define a single file with your macros:
         </table>
 ```
 Loading `myMacros` in Java - execute before parsing `actualView`:
-```
+```Java
         // Processing global LML macros, available in all views:
         lmlParser.parseTemplate(Gdx.files.internal("myMacros.lml"));
 ```
@@ -89,7 +89,7 @@ To sum up, import macros are good for prototyping or when you need to load and i
 ### Customize your syntax if you really have to
 
 Both `gdx-lml` and `gdx-lml-vis` register a LOT of tags and even MORE attributes with MANY aliases. In fact, DTD schema files *without* your custom stuff can easily be 45 thousand lines long. You can choose which tags are registered and which aliases are chosen by overriding `DefaultLmlSyntax` (or `VisLmlSyntax` when using `gdx-lml-vis`) and then passing it to the `LmlParser` (or the parser builder). Methods to consider:
-```
+```Java
         new DefaultLmlSyntax() {
             // Normally registers all Scene2D actors with multiple aliases.
             protected void registerActorTags() {}
@@ -100,7 +100,7 @@ Both `gdx-lml` and `gdx-lml-vis` register a LOT of tags and even MORE attributes
         };
 ```
 For example, this syntax contains all macros, but only the `table` actor tag along with its attributes:
-```
+```Java
         new VisLmlSyntax() {
             @Override
             protected void registerActorTags() {
@@ -115,10 +115,12 @@ For example, this syntax contains all macros, but only the `table` actor tag alo
 ```
 As attributes are grouped by the actor types that their support, it's very easy to cherry-pick which actors you want to use in your application. This requires some manual work, but your DTD file will become much smaller and `LmlParser` will use less memory at runtime (although you shouldn't worry about memory too much, unless it *really* becomes an issue). Look through `DefaultLmlSyntax` and `VisLmlSyntax` sources for more informations - they're both pretty well documented.
 
-### Keep global ActionContainer for actions shared across multiple views
+Note: LML `1.8` also brought `EmptyLmlSyntax`, which implements `LmlSyntax` interface with all the methods to set up LML syntax, but registers no tags on its own. It can be a great base class if you want to customize your syntax.
+
+### Keep global `ActionContainer` for actions shared across multiple views
 
 You probably use one of `LmlParser#createView` methods - as long as you pass them an object (or class) that implements `ActionContainer` interface, their methods will be scanned using reflection and available in LML views. (BTW, `AbstractLmlView` already implements this interface.) But keep in mind that `ActionContainers` can be registered *before* you parse any templates, which allows you have "global" actions. API usage:
-```
+```Java
         Lml.parser()
            // Will be created automatically using MyActionContainer no-arg constructor:
            .actions("myContainer", MyActionContainer.class)
@@ -137,7 +139,7 @@ You probably use one of `LmlParser#createView` methods - as long as you pass the
 If you're wondering about name collisions - first of all, if non-reflection based `ActorConsumer` is found for the selected action ID, it is always preferred over `ActionContainer` methods. If you proceed action name with `actionContainerId.` (the one you used during registration), method from the selected `ActionConrainer` will be used. This also speeds up method look up, as only 1 container has to be analyzed, but don't worry about it too much. If you don't proceed the method with container ID, the first found method matching the passed name will be returned.
 
 So, for example:
-```
+```XML
         <!-- Will invoke ActorConsumer and set method result as the text: -->
         <textButton>$myAction</textButton>
 
@@ -160,7 +162,7 @@ I know that tutorials and code snippets are usually a more pleasant way of learn
 
 When using DTD (with generated comments), you can easily find out the name of the class handling a particular tag/attribute: a comment with class name will proceed its definition. Most IDEs handle `CTRL click` equivalent, which will take you directly from your `.lml` file to the correct line in `.dtd` definition, so you can navigate through DTD files without significant problems.
 
-### Use LmlApplicationListener if you want LML to handle your views
+### Use `LmlApplicationListener` if you want LML to handle your views
 
 What LibGDX `Game` is to `Screen`, `LmlApplicationListener` is the same thing to `AbstractLmlView` - only packed with more features. It will handle views management for you, providing customizable smooth screen transitions. It eases `LmlParser` building and DTD schema generation. You just have to implement your views and write their `.lml` files, and `LmlApplicationListener` will handle rendering, resizing and most other *boilerplate* actions for you. [[Your first LML application]] features a good usage example.
 
