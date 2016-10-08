@@ -9,7 +9,7 @@ Similarly to `I18NBundle`, `Preferences` objects can be also passed to LML templ
 The first line will look for "vSync" preference in default Preferences object. The second will look for "volume" in Preferences mapped to "sound" key.
 
 Registration:
-```
+```Java
 Lml.parser().preferences(Gdx.app.getPreferences("myPreferences"))
     // TODO Other parser settings.
     .build();
