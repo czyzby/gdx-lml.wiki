@@ -1,5 +1,3 @@
-# Tips and Tricks
-
 This is a simple list of tips that might help you tackle common issues related to LML.
 
 ### Refresh your projects when using snapshot versions

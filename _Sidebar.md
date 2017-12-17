@@ -12,6 +12,8 @@
     * [[Macros]]
     * [[Style sheets]]
   * [[Your first LML application]]
-  * [[Tips And Tricks]]
+  * [[Tips and Tricks]]
     * [[Optimizing LML]]
   * [[Actors and macros]]
+* Autumn
+  * [[Autumn and Proguard]]
