@@ -1,4 +1,4 @@
-# Tips & Tricks
+# Tips and Tricks
 
 This is a simple list of tips that might help you tackle common issues related to LML.
 

@@ -12,6 +12,6 @@
     * [[Macros]]
     * [[Style sheets]]
   * [[Your first LML application]]
-  * [[Tips & Tricks]]
+  * [[Tips And Tricks]]
     * [[Optimizing LML]]
   * [[Actors and macros]]
