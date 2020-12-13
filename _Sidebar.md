@@ -1,7 +1,7 @@
 # Table of contents
 
 * [[LibGDX Markup Language]]
-  * [[Basics]]
+  * [Basics](Basics)
     * [[Internationalization]]
     * [[Preferences]]
     * [[Arguments]]
